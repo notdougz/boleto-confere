@@ -67,7 +67,11 @@ export function lerNumeros(escrito: string, hoje = new Date()): Codigo | undefin
     if (!lido) return undefined;
     const conta = '67'.includes(n[2]!) ? modulo10 : modulo11Conta;
     const errado = blocos.findIndex((b) => conta(b.slice(0, 11)) !== Number(b[11]));
-    return errado < 0 ? lido : { ...lido, defeito: `o ${errado + 1}º bloco de números` };
+    return comBlocos(
+      lido,
+      blocos.map((b) => `${b.slice(0, 11)}-${b[11]}`),
+      errado,
+    );
   }
 
   if (n.length !== 47) return undefined;
@@ -76,7 +80,16 @@ export function lerNumeros(escrito: string, hoje = new Date()): Codigo | undefin
   const lido = lerBarras(n.slice(0, 4) + n[32] + n.slice(33) + livre, 'numeros', hoje);
   if (!lido) return undefined;
   const errado = campos.findIndex((c) => modulo10(c.slice(0, -1)) !== Number(c.at(-1)));
-  return errado < 0 ? lido : { ...lido, defeito: `o ${errado + 1}º bloco de números` };
+  const escritos = [...campos.map((c) => `${c.slice(0, 5)}.${c.slice(5)}`), n[32]!, n.slice(33)];
+  return comBlocos(lido, escritos, errado);
+}
+
+/** Guarda o que foi digitado e marca o bloco que não fecha. O valor e o vencimento não têm conta própria. */
+function comBlocos(lido: Codigo, textos: string[], errado: number): Codigo {
+  const defeito = errado < 0 ? lido.defeito : `o ${errado + 1}º bloco de números`;
+  const suspeito = (i: number) =>
+    errado < 0 ? Boolean(defeito) && lido.tipo === 'boleto' && i === textos.length - 1 : i === errado;
+  return { ...lido, ...(defeito && { defeito }), blocos: textos.map((texto, i) => ({ texto, errado: suspeito(i) })) };
 }
 
 /** O caminho de volta, para mostrar em números o que as barras guardam. */

@@ -67,7 +67,10 @@ describe('boleto', () => {
   it('os números digitados e as barras são o mesmo pagamento', () => {
     const escrito = numerosDasBarras(barras());
     expect(escrito).toMatch(/^\d{5}\.\d{5} \d{5}\.\d{6} \d{5}\.\d{6} \d \d{14}$/);
-    expect(lerNumeros(escrito, hoje)).toEqual({ ...lerBarras(barras(), 'barras', hoje), origem: 'numeros' });
+    const { blocos, ...codigo } = lerNumeros(escrito, hoje)!;
+    expect(codigo).toEqual({ ...lerBarras(barras(), 'barras', hoje), origem: 'numeros' });
+    expect(blocos!.map((b) => b.texto).join(' ')).toBe(escrito);
+    expect(blocos!.some((b) => b.errado)).toBe(false);
   });
 
   it('percebe um número trocado', () => {

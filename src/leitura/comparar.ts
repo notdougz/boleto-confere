@@ -199,7 +199,10 @@ export function comparar({ codigos, papel, respostas = {}, tabela = bancos }: En
     avisos.push({
       id: 'defeito',
       titulo: comDefeito.origem === 'pix' ? 'Este Pix não fecha a conta' : 'Estes números não fecham a conta',
-      detalhe: `Não confere ${comDefeito.defeito}. Ou falta um pedaço, ou alguém mexeu.`,
+      detalhe:
+        comDefeito.origem === 'pix'
+          ? `Não confere ${comDefeito.defeito}. Ou falta um pedaço, ou alguém mexeu.`
+          : `Não confere ${comDefeito.defeito}. Veja se está igual ao boleto. Se estiver, o defeito é do boleto.`,
       grave: true,
     });
   }

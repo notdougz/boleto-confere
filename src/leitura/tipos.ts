@@ -32,6 +32,8 @@ export interface Codigo {
   pix?: { chave?: string; tipoDaChave?: 'cpf' | 'cnpj' | 'celular' | 'email' | 'aleatoria'; endereco?: string };
   /** As contas de conferência não fecham: número digitado errado ou código adulterado. */
   defeito?: string;
+  /** Os blocos do jeito que a pessoa digitou ou colou, para apontar qual não fecha. */
+  blocos?: { texto: string; errado: boolean }[];
 }
 
 export interface Achado<T> {
