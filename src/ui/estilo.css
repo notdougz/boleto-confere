@@ -494,7 +494,7 @@ h1 {
 .carimbo {
   position: absolute;
   right: -1.5rem;
-  top: -3.7rem;
+  top: -7.1rem;
   z-index: 2;
   padding: 0.2rem 0.75rem 0.3rem;
   border: 0.28rem solid currentcolor;
@@ -761,7 +761,7 @@ h2 {
   .ficha:has(.metade > :nth-child(3):last-child) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto repeat(4, auto);
-    margin-right: 0.4rem;
+    margin: 2.4rem 0.4rem 1rem 0;
   }
 
   .metade {
@@ -769,7 +769,7 @@ h2 {
     grid-row: 1 / -1;
     grid-template-columns: none;
     grid-template-rows: subgrid;
-    padding-block: 0.6rem 2.1rem;
+    padding-block: 0.6rem 0.9rem;
   }
 
   .diz {
@@ -807,14 +807,24 @@ h2 {
   }
 
   .carimbo {
-    right: 0.2rem;
-    top: auto;
-    bottom: -0.85rem;
-    font-size: 1.6rem;
+    right: -0.3rem;
+    top: -2.5rem;
+    font-size: 1.5rem;
+  }
+
+  /* Guarda o lugar da ficha, para a página não pular quando o exemplo termina de abrir. */
+  .ficha:has(.diz:empty) {
+    min-height: 21rem;
+  }
+
+  .botoes {
+    gap: 0.6rem;
   }
 
   .botao {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
+    padding-inline: 0.8rem;
+    font-size: 1.05rem;
     text-align: center;
   }
 
@@ -824,7 +834,7 @@ h2 {
   }
 
   .anatomia small {
-    top: 2.45em;
+    top: 1.6em;
   }
 
   .no-olho,
