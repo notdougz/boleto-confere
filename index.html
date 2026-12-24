@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boleto Confere?</title>
+    <meta
+      name="description"
+      content="Solte o boleto e veja se o código paga o mesmo que está escrito no papel. Grátis, sem cadastro, e o boleto não sai do seu aparelho."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b5a45" />
+    <meta property="og:title" content="Boleto Confere?" />
+    <meta property="og:description" content="Antes de pagar, veja se o código paga o mesmo que está escrito no papel." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content="https://boleto.techdoug.com/cartao.png" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/ui/estilo.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="./">Boleto Confere?</a>
+      <a href="https://github.com/notdougz/boleto-confere">Código aberto</a>
+    </header>
+
+    <main>
+      <section class="cena" id="cena" data-estado="exemplo">
+        <div class="fala">
+          <h1 id="titulo" tabindex="-1">Antes de pagar, veja o que o código paga</h1>
+          <p id="resumo">
+            No golpe do boleto, o papel mostra a sua conta e o código paga outra. O banco obedece ao código. Este exemplo é assim.
+          </p>
+        </div>
+
+        <div class="acoes" id="acoes">
+          <div id="conselho" hidden></div>
+          <ul class="avisos" id="avisos" hidden></ul>
+
+          <div class="botoes">
+            <input class="so-leitor" type="file" id="arquivo" accept="application/pdf,.pdf,image/*" />
+            <label class="botao" for="arquivo" id="escolher">Conferir meu boleto</label>
+            <button class="botao de-fio" type="button" id="abrir-colar" aria-expanded="false" aria-controls="colar">
+              Colar o código
+            </button>
+          </div>
+          <form class="colar" id="colar" hidden>
+            <label for="codigo">Os números do boleto ou o Pix copia e cola</label>
+            <textarea id="codigo" rows="3" autocomplete="off" spellcheck="false" maxlength="2000"></textarea>
+            <button class="botao" type="submit">Conferir</button>
+          </form>
+          <form class="colar" id="senha" hidden>
+            <label for="senha-do-pdf" id="pergunta-da-senha">Este PDF tem senha. Costuma ser o começo do CPF de quem paga.</label>
+            <input type="password" id="senha-do-pdf" autocomplete="off" maxlength="60" />
+            <button class="botao" type="submit">Abrir</button>
+            <button class="ligacao" type="button" id="sem-senha">Não sei a senha</button>
+          </form>
+          <p class="erro" id="erro" role="alert" hidden></p>
+          <p class="garantia">PDF, foto ou print. O boleto não sai do seu aparelho.</p>
+          <button class="ligacao" type="button" id="voltar" hidden>Ver o exemplo de novo</button>
+        </div>
+
+        <div class="mesa">
+          <div class="papel" id="papel" tabindex="0" role="group" aria-label="O boleto, com as diferenças marcadas"></div>
+        </div>
+
+        <div class="ficha" id="ficha" aria-live="polite">
+          <div class="metade diz" id="diz"></div>
+          <div class="metade paga" id="paga"></div>
+          <p class="carimbo" id="carimbo"></p>
+        </div>
+
+        <p class="legenda">
+          <span id="legenda">Boleto, empresa e bancos inventados. A conferência é de verdade.</span>
+          <button class="ligacao" type="button" id="trocar-exemplo">Ver um que bate</button>
+        </p>
+      </section>
+
+      <section class="no-olho">
+        <h2>Dá para conferir até no olho</h2>
+        <p>Os dez últimos números do boleto são o valor. Os três primeiros são o banco. No exemplo lá de cima:</p>
+        <p class="anatomia" id="anatomia"></p>
+      </section>
+
+      <section class="duvidas">
+        <div>
+          <h2>Se bater, posso pagar?</h2>
+          <p>
+            Falta o nome. Se o golpista fez o boleto inteiro, papel e código, os dois combinam e aqui vai bater. Quem mostra o
+            dono da conta é o aplicativo do seu banco, antes de confirmar.
+          </p>
+        </div>
+        <div>
+          <h2>Meu boleto vai para onde?</h2>
+          <p>
+            Para lugar nenhum. Quem lê é o seu próprio navegador. Se quiser conferir, desligue a internet agora e teste: continua
+            funcionando.
+          </p>
+        </div>
+        <div>
+          <h2>Já paguei um falso. E agora?</h2>
+          <p>
+            Fale com o seu banco agora, pelo aplicativo ou pelo número do cartão, e diga que foi golpe. Se foi Pix, peça a
+            devolução: o prazo é de 80 dias. Depois registre o boletim de ocorrência.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        Feito por <a href="https://techdoug.com">Douglas Oliveira</a>. Licença MIT,
+        <a href="https://github.com/notdougz/boleto-confere">veja o código</a>.
+      </p>
+    </footer>
+
+    <div class="soltar" id="soltar" hidden><p>Solte o boleto aqui</p></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

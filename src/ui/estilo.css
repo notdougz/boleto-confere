@@ -1,0 +1,843 @@
+:root {
+  --mesa: #0b5a45;
+  --mesa-funda: #084534;
+  --papel: #fff;
+  --tinta: #13211c;
+  --cinza: #56645e;
+  --fio: #c4cec9;
+  --rosa: #ff6fa3;
+  --rosa-escuro: #b3124e;
+  --menta: #bdf0d6;
+  --verde: #0b6b4a;
+  --texto: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mesa);
+  color: var(--papel);
+  font: 400 1.0625rem/1.5 var(--texto);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:where(button, label, textarea, input) {
+  font: inherit;
+}
+
+button,
+label.botao {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--menta);
+  outline-offset: 3px;
+}
+
+h1:focus-visible {
+  outline: none;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.so-leitor:focus-visible + .botao {
+  outline: 3px solid var(--menta);
+  outline-offset: 3px;
+}
+
+.topo,
+main,
+.rodape {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 1.1rem;
+}
+
+.marca {
+  font-weight: 750;
+  font-stretch: 112%;
+}
+
+.topo .marca {
+  text-decoration: none;
+}
+
+/* A mesa: o que fazer, o boleto, e a ficha picotada. */
+.cena {
+  display: grid;
+  grid-template-columns: minmax(20rem, 27.5rem) minmax(0, 1fr);
+  grid-template-areas:
+    'fala papel'
+    'acoes papel'
+    'acoes ficha'
+    'acoes legenda';
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(2rem, 4vw, 3.75rem);
+  padding-block: 0.4rem 3.5rem;
+}
+
+.fala {
+  grid-area: fala;
+  padding-top: clamp(0rem, 3vh, 2rem);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 3.9vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 1.01;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+#resumo {
+  margin-top: 1.1rem;
+  max-width: 40ch;
+  font-size: 1.125rem;
+}
+
+.acoes {
+  grid-area: acoes;
+  align-self: start;
+}
+
+#conselho {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  max-width: 42ch;
+}
+
+#conselho strong {
+  padding-inline: 0.2em;
+  background: var(--menta);
+  color: var(--tinta);
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.avisos {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  max-width: 44ch;
+}
+
+.avisos li {
+  padding-left: 0.9rem;
+  border-left: 0.3rem solid var(--fio);
+}
+
+.avisos .grave {
+  border-color: var(--rosa);
+}
+
+.avisos strong {
+  display: block;
+  font-weight: 700;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.8rem 1.35rem 0.85rem;
+  border: 2px solid var(--papel);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.botao:hover {
+  background: var(--menta);
+  border-color: var(--menta);
+}
+
+.botao.de-fio {
+  background: none;
+  color: inherit;
+}
+
+.botao.de-fio:hover {
+  background: var(--mesa-funda);
+  border-color: var(--papel);
+}
+
+.abrindo .botoes {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.garantia {
+  margin-top: 0.9rem;
+  font-size: 0.97rem;
+}
+
+.erro {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--papel);
+  color: var(--tinta);
+  border-left: 0.4rem solid var(--rosa);
+  max-width: 44ch;
+}
+
+.colar {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  max-width: 27rem;
+}
+
+.colar textarea,
+.colar input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  resize: vertical;
+}
+
+.colar .botao {
+  padding-block: 0.55rem 0.6rem;
+}
+
+.ligacao {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.97rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* O boleto. */
+.mesa {
+  grid-area: papel;
+  position: relative;
+}
+
+.papel {
+  position: relative;
+  max-height: 30.2rem;
+  overflow: auto;
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: 0 1.1rem 2.2rem -1rem rgb(0 20 12 / 0.7);
+}
+
+.legenda {
+  grid-area: legenda;
+  margin-top: 1.1rem;
+  font-size: 0.97rem;
+}
+
+.legenda .ligacao {
+  margin-left: 0.6rem;
+}
+
+.pagina {
+  position: relative;
+}
+
+.pagina canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.marca.difere,
+.marca.codigo {
+  position: absolute;
+  pointer-events: none;
+}
+
+.marca.difere {
+  background: var(--rosa);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  transform-origin: left;
+  border-radius: 0.1em 0.5em 0.2em 0.4em;
+}
+
+/* A leitura passando pelas barras e pelo QR. */
+.marca.codigo {
+  overflow: hidden;
+}
+
+.marca.culpado {
+  outline: 0.28rem solid var(--rosa);
+  outline-offset: 0.2rem;
+}
+
+.marca.codigo::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.35rem;
+  background: var(--rosa);
+  box-shadow: 0 0 1.4rem 0.5rem var(--rosa);
+  opacity: 0;
+}
+
+/* A ficha picotada: a peça que explica tudo. */
+.ficha {
+  grid-area: ficha;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 0.95fr) minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.45fr);
+  margin: -0.9rem 1.6rem 0 -1.6rem;
+  color: var(--tinta);
+}
+
+.ficha:has(.metade > :nth-child(4):last-child) {
+  grid-template-columns: 5.6rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.ficha:has(.metade > :nth-child(3):last-child) {
+  grid-template-columns: 5.6rem minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.metade {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  background: var(--papel);
+  filter: drop-shadow(0 0.7rem 0.8rem rgb(0 25 15 / 0.35));
+}
+
+.diz {
+  padding-block: 0.35rem 0.75rem;
+  border-bottom: 2px dashed var(--fio);
+}
+
+.paga {
+  padding-block: 0.85rem 0.55rem;
+  border-top: 2px dashed var(--fio);
+  margin-top: -2px;
+  transform-origin: 0 0;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+[data-veredito='nao-bate'] .paga {
+  transform: translate(0.9rem, 0.55rem) rotate(1.1deg);
+}
+
+.de-quem {
+  align-self: center;
+  padding-left: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.casa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.25rem 0.7rem;
+  border-left: 1px solid var(--fio);
+}
+
+.rotulo {
+  font-size: 0.8rem;
+  font-stretch: 88%;
+  line-height: 1.3;
+  color: var(--cinza);
+}
+
+.valor {
+  font-size: 1.18rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.casa:last-child .valor,
+.app .valor,
+.vazio .valor,
+.valor.sem {
+  font-size: 1.02rem;
+}
+
+.paga .app .valor,
+.paga .vazio .valor,
+.valor.sem {
+  font-weight: 450;
+}
+
+.paga .difere .valor {
+  align-self: flex-start;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
+  background: var(--rosa);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.sinal {
+  position: absolute;
+  top: -1.72rem;
+  right: 0.7rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--fio);
+  color: var(--tinta);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bate .sinal {
+  background: var(--verde);
+  color: var(--papel);
+}
+
+.difere .sinal {
+  background: var(--rosa-escuro);
+  color: var(--papel);
+}
+
+.respostas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.respostas button {
+  padding: 0.25rem 0.6rem;
+  border: 1.5px solid var(--tinta);
+  background: none;
+  color: var(--tinta);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.respostas button:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.respostas :focus-visible {
+  outline-color: var(--verde);
+}
+
+.carimbo {
+  position: absolute;
+  right: -1.5rem;
+  top: -3.7rem;
+  z-index: 2;
+  padding: 0.2rem 0.75rem 0.3rem;
+  border: 0.28rem solid currentcolor;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--rosa-escuro);
+  font-size: 1.9rem;
+  font-weight: 850;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transform: rotate(-7deg);
+  transform-origin: 100% 60%;
+  pointer-events: none;
+}
+
+.carimbo:empty {
+  display: none;
+}
+
+[data-veredito='bate'] .carimbo {
+  color: var(--verde);
+}
+
+/* Uma sequência só: lê o código, a parte de baixo aparece, solta, e o carimbo bate. */
+.animar .marca.codigo::after {
+  animation: passar 0.9s 0.25s ease-in-out;
+}
+
+.animar .paga {
+  animation: surgir 0.45s 0.95s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.animar[data-veredito='nao-bate'] .paga {
+  animation:
+    surgir 0.45s 0.95s cubic-bezier(0.2, 0.8, 0.3, 1) backwards,
+    soltar 0.5s 1.75s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+.animar .marca.difere {
+  animation: riscar 0.45s 1.75s ease-out backwards;
+}
+
+.animar .marca.culpado {
+  animation: cercar 0.35s 1.75s ease-out backwards;
+}
+
+.animar .carimbo {
+  animation: carimbar 0.28s 2.15s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+
+@keyframes passar {
+  0% {
+    opacity: 1;
+    left: 0;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    left: 100%;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes soltar {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes riscar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cercar {
+  from {
+    outline-color: transparent;
+    outline-offset: 1.4rem;
+  }
+}
+
+@keyframes carimbar {
+  from {
+    opacity: 0;
+    transform: rotate(-2deg) scale(1.9);
+  }
+}
+
+/* A linha de números aberta em pedaços. */
+.no-olho {
+  padding-block: 2.75rem 3.25rem;
+  border-top: 2px dashed rgb(255 255 255 / 0.45);
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 750;
+  font-stretch: 106%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.no-olho > p:not(.anatomia) {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+}
+
+.anatomia {
+  margin-top: 1.4rem;
+  padding: 1.1rem 1.4rem 2.6rem;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: clamp(1.15rem, 2.35vw, 1.9rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 2.1;
+  overflow-wrap: anywhere;
+}
+
+.anatomia b {
+  position: relative;
+  font-weight: 800;
+  background: linear-gradient(var(--rosa), var(--rosa)) 0 72% / 100% 1.25em no-repeat;
+}
+
+.anatomia small {
+  position: absolute;
+  left: 0;
+  top: 2.05em;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--rosa-escuro);
+  white-space: nowrap;
+}
+
+.anatomia b:last-child small {
+  left: auto;
+  right: 0;
+}
+
+.anatomia.solta {
+  margin: 0;
+  padding: 2.5rem 2rem 5.5rem;
+  background: none;
+}
+
+.duvidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem 3rem;
+  padding-block: 2.75rem 3.25rem;
+  border-top: 2px dashed rgb(255 255 255 / 0.45);
+}
+
+.duvidas p {
+  margin-top: 0.6rem;
+}
+
+.rodape {
+  padding-block: 1.4rem 2.5rem;
+  border-top: 2px dashed rgb(255 255 255 / 0.45);
+}
+
+.soltar {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgb(8 69 52 / 0.93);
+  color: var(--papel);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  font-stretch: 110%;
+  pointer-events: none;
+}
+
+@media (max-width: 62rem) {
+  .topo,
+  main,
+  .rodape {
+    width: calc(100% - 2rem);
+  }
+
+  .cena {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-block: 0.2rem 2.5rem;
+  }
+
+  h1 {
+    max-width: 17ch;
+    font-size: clamp(2.2rem, 9.6vw, 3.4rem);
+  }
+
+  #resumo {
+    margin-top: 0.8rem;
+    font-size: 1.0625rem;
+  }
+
+  .botoes {
+    margin-top: 0;
+  }
+
+  #conselho {
+    margin-top: 0;
+    margin-bottom: 1.2rem;
+  }
+
+  .avisos {
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+  }
+
+  /* No resultado, a comparação vem antes de tudo. */
+  [data-estado='resultado'] .ficha {
+    order: 1;
+  }
+
+  [data-estado='resultado'] .acoes {
+    order: 2;
+  }
+
+  .mesa {
+    order: 3;
+    margin-top: 0.8rem;
+  }
+
+  .ficha {
+    order: 2;
+    margin: 0.4rem 0 1rem;
+  }
+
+  .legenda {
+    order: 4;
+    margin-top: -0.7rem;
+  }
+
+  .papel {
+    max-height: 70vh;
+  }
+}
+
+/* No celular a ficha fica em pé: papel à esquerda, código à direita. */
+@media (max-width: 44rem) {
+  .ficha,
+  .ficha:has(.metade > :nth-child(4):last-child),
+  .ficha:has(.metade > :nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto repeat(4, auto);
+    margin-right: 0.4rem;
+  }
+
+  .metade {
+    grid-column: auto;
+    grid-row: 1 / -1;
+    grid-template-columns: none;
+    grid-template-rows: subgrid;
+    padding-block: 0.6rem 2.1rem;
+  }
+
+  .diz {
+    padding-right: 0.7rem;
+    border-bottom: 0;
+    border-right: 2px dashed var(--fio);
+  }
+
+  .paga {
+    padding-left: 0.7rem;
+    border-top: 0;
+    border-left: 2px dashed var(--fio);
+    margin: 0 0 0 -2px;
+  }
+
+  [data-veredito='nao-bate'] .paga {
+    transform: translate(0.35rem, 0.5rem) rotate(1.4deg);
+  }
+
+  .de-quem {
+    padding: 0 0 0.45rem 0.8rem;
+    font-size: 1.05rem;
+  }
+
+  .casa {
+    padding: 0.45rem 0.5rem 0.5rem 0.8rem;
+    border-left: 0;
+    border-top: 1px solid var(--fio);
+  }
+
+  .sinal {
+    top: 0.75rem;
+    left: -1.55rem;
+    right: auto;
+  }
+
+  .carimbo {
+    right: 0.2rem;
+    top: auto;
+    bottom: -0.85rem;
+    font-size: 1.6rem;
+  }
+
+  .botao {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .anatomia {
+    padding: 0.4rem 1rem 1.8rem;
+    line-height: 3.1;
+  }
+
+  .anatomia small {
+    top: 2.45em;
+  }
+
+  .no-olho,
+  .duvidas {
+    padding-block: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
