@@ -11,7 +11,11 @@ AddType application/wasm .wasm
   Header always set Referrer-Policy "no-referrer"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set Strict-Transport-Security "max-age=31536000"
-  Header always set X-Robots-Tag "noindex"
+
+  # O PDF de exemplo é de um boleto inventado: não tem por que aparecer sozinho no Google.
+  <FilesMatch "\.pdf$">
+    Header always set X-Robots-Tag "noindex"
+  </FilesMatch>
 
   # O nome dos arquivos em assets muda a cada versão, então o navegador e a CDN podem guardar por um ano.
   <FilesMatch "\.(js|mjs|css|woff2?|wasm|bcmap|pfb|ttf|pdf|svg|png|jpg|webp)$">
