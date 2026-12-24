@@ -688,7 +688,22 @@ h2 {
   pointer-events: none;
 }
 
-@media (max-width: 62rem) {
+/* Na tela média as quatro colunas apertam: a letra diminui antes de a data quebrar no meio. */
+@media (min-width: 44.01rem) and (max-width: 85rem) {
+  .valor {
+    font-size: clamp(0.95rem, 1.33vw, 1.18rem);
+  }
+
+  .casa:last-child .valor {
+    font-size: clamp(0.85rem, 1.18vw, 1.02rem);
+  }
+
+  .casa {
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (max-width: 74rem) {
   .topo,
   main,
   .rodape {
@@ -742,7 +757,12 @@ h2 {
 
   .ficha {
     order: 2;
-    margin: 0.4rem 0 1rem;
+    margin: 2rem 1.2rem 1rem 0;
+  }
+
+  .carimbo {
+    right: -0.5rem;
+    top: -2.6rem;
   }
 
   .legenda {
