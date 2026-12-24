@@ -13,16 +13,17 @@ const navegador = await chromium.launch();
 const exemplos = {};
 try {
   const pagina = await navegador.newPage();
-  await pagina.goto('http://localhost:4190/icone.svg');
+  // Uma página vazia do mesmo endereço, para o leitor ter onde carregar as letras.
+  await pagina.route('**/vazia', (rota) =>
+    rota.fulfill({ contentType: 'text/html', body: '<!doctype html><title>vazia</title>' }),
+  );
+  await pagina.goto('http://localhost:4190/vazia');
   for (const nome of ['exemplo', 'exemplo-certo']) {
     const arquivo = (await readFile(`public/${nome}.pdf`)).toString('base64');
     const { folha, imagem } = await pagina.evaluate(async (base64) => {
-      const html = document.implementation.createHTMLDocument('');
-      const criar = document.createElement.bind(document);
-      document.createElement = (tag) => (tag === 'canvas' ? html.createElement(tag) : criar(tag));
       const { abrirPdf } = await import('/src/leitura/arquivo.ts');
       const [lida] = await abrirPdf(Uint8Array.from(atob(base64), (c) => c.charCodeAt(0)).buffer, async () => undefined);
-      const menor = html.createElement('canvas');
+      const menor = document.createElement('canvas');
       menor.width = 1500;
       menor.height = Math.round((1500 * lida.imagem.height) / lida.imagem.width);
       const pincel = menor.getContext('2d');
