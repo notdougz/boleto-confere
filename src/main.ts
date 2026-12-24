@@ -60,12 +60,17 @@ const paragrafo = (texto: string, forte?: string) => {
   return p;
 };
 
-function dizer({ veredito, recebedor, codigos, campos }: Conferencia): { titulo: string; resumo: string; conselho: Node[] } {
+/** Só código com defeito, sem papel para comparar: o motivo basta, não tem o que perguntar. */
+const soOMotivo = ({ veredito, campos }: Conferencia) =>
+  veredito === 'nao-bate' && campos.some((c) => c.estado === 'pergunta') && !campos.some((c) => c.estado === 'difere');
+
+function dizer(conferencia: Conferencia): { titulo: string; resumo: string; conselho: Node[] } {
+  const { veredito, recebedor, codigos, campos } = conferencia;
   const soPix = codigos.every((c) => c.origem === 'pix');
   if (veredito === 'nao-bate') {
     return {
-      titulo: 'Não bate. Não pague ainda.',
-      resumo: 'O banco vai obedecer ao código, não ao papel.',
+      titulo: soOMotivo(conferencia) ? 'Tem algo errado neste código. Não pague ainda.' : 'Não bate. Não pague ainda.',
+      resumo: soOMotivo(conferencia) ? '' : 'O banco vai obedecer ao código, não ao papel.',
       conselho: [
         paragrafo(
           'Pegue a cobrança de novo no site ou no aplicativo oficial da empresa. Não use o telefone nem o link que vieram nesta.',
@@ -80,10 +85,16 @@ function dizer({ veredito, recebedor, codigos, campos }: Conferencia): { titulo:
       conselho: [],
     };
   }
-  const nome = recebedor ?? campos.find((c) => c.id === 'quem' && c.estado !== 'app')?.codigo;
+  const quem = campos.find((c) => c.id === 'quem');
+  const nome = (recebedor ?? (quem?.estado === 'app' ? undefined : quem?.codigo))?.replace(/\.$/, '');
   return {
     titulo: soPix ? 'O papel e o Pix batem' : 'O papel e o código batem',
-    resumo: 'Falta só o nome, e quem mostra é o app do seu banco.',
+    resumo:
+      quem?.estado !== 'bate'
+        ? 'Falta só o nome, e quem mostra é o app do seu banco.'
+        : soPix
+          ? 'O nome também. Confira de novo no app antes de confirmar.'
+          : 'No Pix, o nome também. Nas barras não vem nome: quem mostra é o app do seu banco.',
     conselho: [
       nome
         ? paragrafo('Antes de confirmar, tem que aparecer {}. Se aparecer outro nome, pare.', nome)
@@ -122,6 +133,7 @@ function mostrar(animar: boolean) {
       return item;
     }),
   );
+  achar('ficha').hidden = soOMotivo(conferencia);
   avisos.hidden = deExemplo || conferencia.avisos.length === 0;
   carimbo.textContent = CARIMBOS[conferencia.veredito];
   achar('escolher').textContent = deExemplo ? 'Conferir meu boleto' : 'Conferir outro';
@@ -135,6 +147,12 @@ function mostrar(animar: boolean) {
     achar('diz').querySelector<HTMLButtonElement>('.respostas button')?.focus();
   });
 
+  const boleto = codigos.find((c) => c.origem !== 'pix');
+  // Conta de luz e imposto guardam o valor em outro lugar: ali esta dica não vale.
+  achar('no-olho').hidden = !boleto?.banco || folhas.length === 0;
+  achar('de-qual').textContent = deExemplo ? 'No exemplo lá de cima:' : 'No seu:';
+  if (boleto) mostrarAnatomia(achar('anatomia'), boleto.chave);
+
   if (folhas.length > 0) {
     montarPapel(papelNaTela, folhas, marcasDe(folhas, conferencia, papel?.numeros?.trechos));
     legenda.textContent = deExemplo
@@ -146,7 +164,6 @@ function mostrar(animar: boolean) {
         : 'O seu boleto, aberto só aqui no seu aparelho.';
   } else {
     const numeros = document.createElement('p');
-    const boleto = codigos.find((c) => c.origem !== 'pix');
     numeros.className = 'anatomia solta';
     if (boleto) mostrarAnatomia(numeros, boleto.chave);
     else numeros.textContent = codigos[0]?.chave ?? '';
@@ -327,11 +344,6 @@ addEventListener('paste', (e) => {
   else receberTexto(e.clipboardData?.getData('text') ?? '');
 });
 
-abrirExemplo()
-  .then(() => {
-    const boleto = aberto?.codigos.find((c) => c.origem !== 'pix');
-    if (boleto && aberto?.deExemplo) mostrarAnatomia(achar('anatomia'), boleto.chave);
-  })
-  .catch(() => {
-    legenda.textContent = 'O exemplo não carregou, mas você já pode conferir o seu boleto.';
-  });
+abrirExemplo().catch(() => {
+  legenda.textContent = 'O exemplo não carregou, mas você já pode conferir o seu boleto.';
+});

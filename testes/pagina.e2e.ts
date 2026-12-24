@@ -49,3 +49,23 @@ test('arquivo sem boleto recebe uma saída clara', async ({ page }) => {
   await page.setInputFiles('#arquivo', { name: 'gato.png', mimeType: 'image/png', buffer: Buffer.from(umPonto, 'base64') });
   await expect(page.locator('#erro')).toContainText('Não achei o código nesta foto');
 });
+
+test('banco que não existe: mostra o motivo, sem perguntar mais nada', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#abrir-colar');
+  await page.fill('#codigo', '96890.04274 00190.000810 55123.400172 1 16970000298000');
+  await page.click('#colar button');
+  await expect(page.locator('#titulo')).toHaveText('Tem algo errado neste código. Não pague ainda.');
+  await expect(page.locator('#avisos')).toContainText('O banco 968 não existe');
+  await expect(page.locator('#ficha')).toBeHidden();
+});
+
+test('quando bate, diz de onde veio o nome', async ({ page }) => {
+  await page.goto('/');
+  await page.setInputFiles('#arquivo', 'public/exemplo-certo.pdf');
+  await expect(page.locator('#titulo')).toHaveText('O papel e o código batem');
+  await expect(page.locator('#paga')).toContainText('Quem recebe no Pix');
+  await expect(page.locator('#de-qual')).toHaveText('No seu:');
+  await expect(page.locator('#resumo')).toContainText('Nas barras não vem nome');
+  await expect(page.locator('#conselho')).toContainText('Luz do Vale Energia S.A. Se');
+});
