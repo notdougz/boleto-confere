@@ -1,4 +1,5 @@
 import '@fontsource-variable/archivo/standard.css';
+import exemplos from './exemplos.json';
 import type { Folha } from './leitura/arquivo';
 import { bancos } from './leitura/bancos';
 import { lerNumeros } from './leitura/boleto';
@@ -6,7 +7,7 @@ import { comparar } from './leitura/comparar';
 import { lerPapel } from './leitura/papel';
 import { lerPix } from './leitura/pix';
 import type { Campo, Codigo, Conferencia, Papel } from './leitura/tipos';
-import { mostrarAnatomia } from './ui/anatomia';
+import { mostrarAnatomia, mostrarColados } from './ui/anatomia';
 import { montarFicha } from './ui/ficha';
 import { marcasDe, montarPapel } from './ui/papel';
 
@@ -33,7 +34,11 @@ const inicial = { titulo: titulo.textContent!, resumo: resumo.textContent!, lege
 
 /** Os dois bancos do exemplo não existem, para ninguém conseguir pagar o boleto da demonstração. */
 const bancosDoExemplo = { ...bancos, '957': 'Banco Andorinha', '968': 'Banco Jatobá' };
-const tabelaPara = (papel?: Papel) => (papel?.texto.includes('BOLETO INVENTADO PARA DEMONSTRACAO') ? bancosDoExemplo : bancos);
+const codigosDoExemplo = new Set(Object.values(exemplos).flatMap((folha) => folha.codigos.map((c) => c.codigo.chave)));
+/** Vale também para quem testa com um print do exemplo ou com os números dele. */
+const ehDoExemplo = (codigos: Codigo[], papel?: Papel) =>
+  papel?.texto.includes('BOLETO INVENTADO PARA DEMONSTRACAO') || codigos.some((c) => codigosDoExemplo.has(c.chave));
+const tabelaPara = (codigos: Codigo[], papel?: Papel) => (ehDoExemplo(codigos, papel) ? bancosDoExemplo : bancos);
 
 interface Aberto {
   folhas: Folha[];
@@ -114,7 +119,7 @@ const CARIMBOS: Record<Conferencia['veredito'], string> = {
 function mostrar(animar: boolean) {
   if (!aberto) return;
   const { codigos, papel, respostas, deExemplo, folhas } = aberto;
-  const conferencia = comparar({ codigos, papel, respostas, tabela: tabelaPara(papel) });
+  const conferencia = comparar({ codigos, papel, respostas, tabela: tabelaPara(codigos, papel) });
 
   cena.dataset.estado = deExemplo ? 'exemplo' : 'resultado';
   cena.dataset.veredito = conferencia.veredito;
@@ -165,11 +170,12 @@ function mostrar(animar: boolean) {
   } else {
     const numeros = document.createElement('p');
     numeros.className = 'anatomia solta';
-    if (boleto) mostrarAnatomia(numeros, boleto.chave);
+    if (boleto) mostrarColados(numeros, boleto);
     else numeros.textContent = codigos[0]?.chave ?? '';
     papelNaTela.replaceChildren(numeros);
     legenda.textContent = boleto ? 'Os números que você colou.' : 'O Pix que você colou.';
   }
+  if (!deExemplo && ehDoExemplo(codigos, papel)) legenda.textContent = 'Este é o nosso exemplo: empresa e bancos inventados.';
 
   cena.classList.remove('animar');
   if (animar && !semMovimento.matches) {
@@ -188,7 +194,7 @@ function abrir(novo: Aberto) {
 }
 
 function reclamar(texto: string) {
-  erro.textContent = texto;
+  erro.textContent = texto && cena.dataset.estado === 'resultado' ? `${texto} O resultado na tela é do anterior.` : texto;
   erro.hidden = !texto;
 }
 
@@ -242,14 +248,14 @@ function pedirSenha(errou: boolean): Promise<string | undefined> {
   });
 }
 
-async function lerArquivo(dados: Blob, ehPdf: boolean, deExemplo: boolean) {
+async function lerArquivo(dados: Blob, ehPdf: boolean) {
   dispatchEvent(new Event('outro-boleto'));
   const minhaRodada = ++rodada;
   const { abrirPdf, abrirFoto, ErroDeLeitura } = await carregarLeitor();
   const folhas = ehPdf ? await abrirPdf(await dados.arrayBuffer(), pedirSenha) : await abrirFoto(dados);
   if (minhaRodada !== rodada) return;
   const trechos = folhas.flatMap((f) => f.trechos);
-  const papel = lerPapel(trechos, tabelaPara(lerPapel(trechos)));
+  const papel = lerPapel(trechos, tabelaPara([], lerPapel(trechos)));
   const codigos = reunirCodigos(folhas, papel);
   if (codigos.length === 0)
     throw new ErroDeLeitura(
@@ -257,7 +263,7 @@ async function lerArquivo(dados: Blob, ehPdf: boolean, deExemplo: boolean) {
         ? 'Não achei código de barras nem Pix neste PDF. Se ele tiver os números, copie e use "Colar o código".'
         : 'Não achei o código nesta foto. Chegue mais perto, com luz e as barras inteiras, ou cole os números.',
     );
-  abrir({ folhas, codigos, papel, respostas: {}, deExemplo });
+  abrir({ folhas, codigos, papel, respostas: {}, deExemplo: false });
 }
 
 async function receber(arquivo: File | undefined) {
@@ -270,7 +276,7 @@ async function receber(arquivo: File | undefined) {
     if (!ehPdf && !arquivo.type.startsWith('image/')) return reclamar('Mande o boleto em PDF, foto ou print.');
     if (arquivo.size > LIMITE_MB * 1024 * 1024)
       return reclamar(`Este arquivo passa de ${LIMITE_MB} MB. Tire um print do boleto e mande o print.`);
-    await lerArquivo(arquivo, ehPdf, false);
+    await lerArquivo(arquivo, ehPdf);
   } catch (e) {
     const { ErroDeLeitura } = await carregarLeitor();
     reclamar(
@@ -291,10 +297,26 @@ function receberTexto(texto: string): boolean {
   return true;
 }
 
-async function abrirExemplo(certo = false) {
-  const resposta = await fetch(`${import.meta.env.BASE_URL}exemplo${certo ? '-certo' : ''}.pdf`);
-  if (!resposta.ok) throw new Error('exemplo fora do ar');
-  await lerArquivo(await resposta.blob(), true, true);
+/** O exemplo já vem lido (scripts/gerar-pronto.mjs). Assim a primeira tela não espera os leitores. */
+function abrirExemplo(nome: keyof typeof exemplos = 'exemplo') {
+  dispatchEvent(new Event('outro-boleto'));
+  rodada++;
+  cena.classList.remove('abrindo');
+  const { largura, altura, trechos, codigos: lidos } = exemplos[nome];
+  const imagem = new Image(largura, altura);
+  imagem.src = `${import.meta.env.BASE_URL}${nome}.webp`;
+  imagem.alt = 'Boleto de luz inventado, no valor de R$ 312,40';
+  const folhas = [{ imagem, largura, altura, trechos, codigos: lidos as Folha['codigos'] }];
+  const papel = lerPapel(trechos, bancosDoExemplo);
+  abrir({ folhas, codigos: reunirCodigos(folhas, papel), papel, respostas: {}, deExemplo: true });
+}
+
+/** Lê o PDF do exemplo sem mostrar nada: os leitores ficam carregados e a página funciona até sem internet. */
+async function aquecer() {
+  const { abrirPdf } = await carregarLeitor();
+  const resposta = await fetch(`${import.meta.env.BASE_URL}exemplo.pdf`);
+  await abrirPdf(await resposta.arrayBuffer(), () => Promise.resolve(undefined));
+  document.documentElement.dataset.leitor = 'pronto';
 }
 
 entrada.addEventListener('change', () => void receber(entrada.files?.[0]));
@@ -319,8 +341,10 @@ campoCodigo.addEventListener('input', () => {
   // Colou inteiro? Não precisa apertar mais nada.
   if (/^\s*000201[\s\S]*6304[0-9A-F]{4}\s*$/i.test(campoCodigo.value)) receberTexto(campoCodigo.value);
 });
-achar('voltar').addEventListener('click', () => void abrirExemplo());
-achar('trocar-exemplo').addEventListener('click', () => void abrirExemplo(cena.dataset.veredito === 'nao-bate'));
+achar('voltar').addEventListener('click', () => abrirExemplo());
+achar('trocar-exemplo').addEventListener('click', () =>
+  abrirExemplo(cena.dataset.veredito === 'nao-bate' ? 'exemplo-certo' : 'exemplo'),
+);
 
 let dentro = 0;
 const temArquivo = (e: DragEvent) => e.dataTransfer?.types.includes('Files') ?? false;
@@ -344,6 +368,7 @@ addEventListener('paste', (e) => {
   else receberTexto(e.clipboardData?.getData('text') ?? '');
 });
 
-abrirExemplo().catch(() => {
-  legenda.textContent = 'O exemplo não carregou, mas você já pode conferir o seu boleto.';
-});
+abrirExemplo();
+const depoisDeAbrir = () => setTimeout(() => void aquecer().catch(() => undefined), 200);
+if (document.readyState === 'complete') depoisDeAbrir();
+else addEventListener('load', depoisDeAbrir, { once: true });

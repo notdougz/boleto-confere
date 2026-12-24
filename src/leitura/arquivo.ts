@@ -19,7 +19,7 @@ const MAIOR_LADO_DA_FOTO = 3000;
 export class ErroDeLeitura extends Error {}
 
 export interface Folha {
-  imagem: HTMLCanvasElement;
+  imagem: HTMLCanvasElement | HTMLImageElement;
   /** Tamanho da página nas medidas dos trechos. */
   largura: number;
   altura: number;

@@ -13,7 +13,7 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "e2e": "playwright test",
-    "exemplo": "node scripts/gerar-exemplo.mjs",
+    "exemplo": "node scripts/gerar-exemplo.mjs && node scripts/gerar-pronto.mjs",
     "bancos": "node scripts/gerar-bancos.mjs",
     "format": "prettier --write ."
   },

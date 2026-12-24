@@ -16,6 +16,7 @@
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:image" content="https://boleto.techdoug.com/cartao.png" />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="preload" href="/exemplo.webp" as="image" />
     <link rel="stylesheet" href="/src/ui/estilo.css" />
   </head>
   <body>
@@ -27,9 +28,10 @@
     <main>
       <section class="cena" id="cena" data-estado="exemplo">
         <div class="fala">
-          <h1 id="titulo" tabindex="-1">Antes de pagar, veja o que o código paga</h1>
+          <h1 id="titulo" tabindex="-1">Esse boleto paga a conta certa?</h1>
           <p id="resumo">
-            No golpe do boleto, o papel mostra a sua conta e o código paga outra. O banco obedece ao código. Este exemplo é assim.
+            No golpe do boleto, o papel mostra a sua conta, mas o código manda o dinheiro para outra pessoa. Compare os dois antes
+            de pagar.
           </p>
         </div>
 

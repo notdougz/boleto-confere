@@ -300,7 +300,8 @@ h1 {
   position: relative;
 }
 
-.pagina canvas {
+.pagina canvas,
+.pagina img {
   display: block;
   width: 100%;
   height: auto;

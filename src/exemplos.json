@@ -1,0 +1,696 @@
+{
+  "exemplo": {
+    "largura": 640,
+    "altura": 392,
+    "trechos": [
+      {
+        "texto": "EXEMPLO",
+        "pagina": 0,
+        "x": 236,
+        "y": 269.32,
+        "largura": 361.86,
+        "altura": 74
+      },
+      {
+        "texto": "Luz do Vale",
+        "pagina": 0,
+        "x": 74,
+        "y": 22.42,
+        "largura": 105.583,
+        "altura": 19
+      },
+      {
+        "texto": "Energia que chega em casa",
+        "pagina": 0,
+        "x": 75,
+        "y": 44.44,
+        "largura": 99.608,
+        "altura": 8
+      },
+      {
+        "texto": "Cliente",
+        "pagina": 0,
+        "x": 24,
+        "y": 73.85,
+        "largura": 23.34,
+        "altura": 7.5
+      },
+      {
+        "texto": "Helena Prado",
+        "pagina": 0,
+        "x": 24,
+        "y": 83.39,
+        "largura": 67.1055,
+        "altura": 10.5
+      },
+      {
+        "texto": "Rua das Mangueiras, 120, Vale Alto",
+        "pagina": 0,
+        "x": 24,
+        "y": 98.03,
+        "largura": 136.068,
+        "altura": 8.5
+      },
+      {
+        "texto": "Consumo dos últimos meses, em kWh",
+        "pagina": 0,
+        "x": 24,
+        "y": 124.85,
+        "largura": 127.95,
+        "altura": 7.5
+      },
+      {
+        "texto": "ago",
+        "pagina": 0,
+        "x": 28,
+        "y": 182.26,
+        "largura": 11.676,
+        "altura": 7
+      },
+      {
+        "texto": "set",
+        "pagina": 0,
+        "x": 62,
+        "y": 182.26,
+        "largura": 9.338,
+        "altura": 7
+      },
+      {
+        "texto": "out",
+        "pagina": 0,
+        "x": 96,
+        "y": 182.26,
+        "largura": 9.73,
+        "altura": 7
+      },
+      {
+        "texto": "nov",
+        "pagina": 0,
+        "x": 130,
+        "y": 182.26,
+        "largura": 11.284,
+        "altura": 7
+      },
+      {
+        "texto": "dez",
+        "pagina": 0,
+        "x": 164,
+        "y": 182.26,
+        "largura": 11.284,
+        "altura": 7
+      },
+      {
+        "texto": "jan",
+        "pagina": 0,
+        "x": 198,
+        "y": 182.26,
+        "largura": 9.338,
+        "altura": 7
+      },
+      {
+        "texto": "Vencimento",
+        "pagina": 0,
+        "x": 262,
+        "y": 73.85,
+        "largura": 39.6,
+        "altura": 7.5
+      },
+      {
+        "texto": "20/01/2027",
+        "pagina": 0,
+        "x": 262,
+        "y": 84.7,
+        "largura": 75.06,
+        "altura": 15
+      },
+      {
+        "texto": "Total a pagar",
+        "pagina": 0,
+        "x": 262,
+        "y": 119.85,
+        "largura": 44.19,
+        "altura": 7.5
+      },
+      {
+        "texto": "R$ 312,40",
+        "pagina": 0,
+        "x": 262,
+        "y": 130.32,
+        "largura": 110.736,
+        "altura": 24
+      },
+      {
+        "texto": "Pague com Pix",
+        "pagina": 0,
+        "x": 480,
+        "y": 23.03,
+        "largura": 60.469,
+        "altura": 8.5
+      },
+      {
+        "texto": "Banco Andorinha",
+        "pagina": 0,
+        "x": 24,
+        "y": 223.34,
+        "largura": 108.342,
+        "altura": 13
+      },
+      {
+        "texto": "957-1",
+        "pagina": 0,
+        "x": 150,
+        "y": 222.7,
+        "largura": 38.355,
+        "altura": 15
+      },
+      {
+        "texto": "96890.04274 00190.000810 55123.400172 1 16970000298000",
+        "pagina": 0,
+        "x": 204,
+        "y": 223.996,
+        "largura": 342.5516,
+        "altura": 12.2
+      },
+      {
+        "texto": "Beneficiário",
+        "pagina": 0,
+        "x": 28,
+        "y": 243.67,
+        "largura": 33.956,
+        "altura": 6.5
+      },
+      {
+        "texto": "Luz do Vale Energia S.A.",
+        "pagina": 0,
+        "x": 28,
+        "y": 252.8,
+        "largura": 111.73,
+        "altura": 10
+      },
+      {
+        "texto": "Vencimento",
+        "pagina": 0,
+        "x": 424,
+        "y": 243.67,
+        "largura": 34.32,
+        "altura": 6.5
+      },
+      {
+        "texto": "20/01/2027",
+        "pagina": 0,
+        "x": 424,
+        "y": 252.8,
+        "largura": 50.04,
+        "altura": 10
+      },
+      {
+        "texto": "Pagador",
+        "pagina": 0,
+        "x": 28,
+        "y": 269.67,
+        "largura": 24.57,
+        "altura": 6.5
+      },
+      {
+        "texto": "Helena Prado",
+        "pagina": 0,
+        "x": 28,
+        "y": 278.8,
+        "largura": 61.14,
+        "altura": 10
+      },
+      {
+        "texto": "(=) Valor do documento",
+        "pagina": 0,
+        "x": 424,
+        "y": 269.67,
+        "largura": 68.1005,
+        "altura": 6.5
+      },
+      {
+        "texto": "R$ 312,40",
+        "pagina": 0,
+        "x": 424,
+        "y": 278.8,
+        "largura": 46.14,
+        "altura": 10
+      },
+      {
+        "texto": "Nosso número",
+        "pagina": 0,
+        "x": 28,
+        "y": 295.67,
+        "largura": 42.263,
+        "altura": 6.5
+      },
+      {
+        "texto": "4270019-0",
+        "pagina": 0,
+        "x": 28,
+        "y": 304.8,
+        "largura": 47.81,
+        "altura": 10
+      },
+      {
+        "texto": "Data do documento",
+        "pagina": 0,
+        "x": 160,
+        "y": 295.67,
+        "largura": 56.7255,
+        "altura": 6.5
+      },
+      {
+        "texto": "04/01/2027",
+        "pagina": 0,
+        "x": 160,
+        "y": 304.8,
+        "largura": 50.04,
+        "altura": 10
+      },
+      {
+        "texto": "Espécie",
+        "pagina": 0,
+        "x": 292,
+        "y": 295.67,
+        "largura": 23.1205,
+        "altura": 6.5
+      },
+      {
+        "texto": "R$",
+        "pagina": 0,
+        "x": 292,
+        "y": 304.8,
+        "largura": 12.78,
+        "altura": 10
+      },
+      {
+        "texto": "(=) Valor cobrado",
+        "pagina": 0,
+        "x": 424,
+        "y": 295.67,
+        "largura": 50.3945,
+        "altura": 6.5
+      },
+      {
+        "texto": "Boleto inventado para demonstração.",
+        "pagina": 0,
+        "x": 436,
+        "y": 343.03,
+        "largura": 152.0905,
+        "altura": 8.5
+      },
+      {
+        "texto": "A empresa e os bancos não existem.",
+        "pagina": 0,
+        "x": 436,
+        "y": 356.03,
+        "largura": 139.842,
+        "altura": 8.5
+      }
+    ],
+    "codigos": [
+      {
+        "codigo": {
+          "origem": "pix",
+          "tipo": "pix",
+          "chave": "00020126580014br.gov.bcb.pix013600000000-0000-4000-8000-00000000000052040000530398654072980.005802BR5916FULANO DE TAL ME6008CAMPINAS62110507EXEMPLO63048FBD",
+          "pix": {
+            "chave": "00000000-0000-4000-8000-000000000000",
+            "tipoDaChave": "aleatoria"
+          },
+          "valor": 298000,
+          "nome": "FULANO DE TAL ME"
+        },
+        "lugar": {
+          "x": 0.75,
+          "y": 0.0964,
+          "largura": 0.2,
+          "altura": 0.3272
+        }
+      },
+      {
+        "codigo": {
+          "origem": "barras",
+          "tipo": "boleto",
+          "chave": "96891169700002980000042700190000815512340017",
+          "banco": "968",
+          "vencimento": "2027-01-20",
+          "valor": 298000
+        },
+        "lugar": {
+          "x": 0.0373,
+          "y": 0.8361,
+          "largura": 0.595,
+          "altura": 0.1224
+        }
+      }
+    ]
+  },
+  "exemplo-certo": {
+    "largura": 640,
+    "altura": 392,
+    "trechos": [
+      {
+        "texto": "EXEMPLO",
+        "pagina": 0,
+        "x": 236,
+        "y": 269.32,
+        "largura": 361.86,
+        "altura": 74
+      },
+      {
+        "texto": "Luz do Vale",
+        "pagina": 0,
+        "x": 74,
+        "y": 22.42,
+        "largura": 105.583,
+        "altura": 19
+      },
+      {
+        "texto": "Energia que chega em casa",
+        "pagina": 0,
+        "x": 75,
+        "y": 44.44,
+        "largura": 99.608,
+        "altura": 8
+      },
+      {
+        "texto": "Cliente",
+        "pagina": 0,
+        "x": 24,
+        "y": 73.85,
+        "largura": 23.34,
+        "altura": 7.5
+      },
+      {
+        "texto": "Helena Prado",
+        "pagina": 0,
+        "x": 24,
+        "y": 83.39,
+        "largura": 67.1055,
+        "altura": 10.5
+      },
+      {
+        "texto": "Rua das Mangueiras, 120, Vale Alto",
+        "pagina": 0,
+        "x": 24,
+        "y": 98.03,
+        "largura": 136.068,
+        "altura": 8.5
+      },
+      {
+        "texto": "Consumo dos últimos meses, em kWh",
+        "pagina": 0,
+        "x": 24,
+        "y": 124.85,
+        "largura": 127.95,
+        "altura": 7.5
+      },
+      {
+        "texto": "ago",
+        "pagina": 0,
+        "x": 28,
+        "y": 182.26,
+        "largura": 11.676,
+        "altura": 7
+      },
+      {
+        "texto": "set",
+        "pagina": 0,
+        "x": 62,
+        "y": 182.26,
+        "largura": 9.338,
+        "altura": 7
+      },
+      {
+        "texto": "out",
+        "pagina": 0,
+        "x": 96,
+        "y": 182.26,
+        "largura": 9.73,
+        "altura": 7
+      },
+      {
+        "texto": "nov",
+        "pagina": 0,
+        "x": 130,
+        "y": 182.26,
+        "largura": 11.284,
+        "altura": 7
+      },
+      {
+        "texto": "dez",
+        "pagina": 0,
+        "x": 164,
+        "y": 182.26,
+        "largura": 11.284,
+        "altura": 7
+      },
+      {
+        "texto": "jan",
+        "pagina": 0,
+        "x": 198,
+        "y": 182.26,
+        "largura": 9.338,
+        "altura": 7
+      },
+      {
+        "texto": "Vencimento",
+        "pagina": 0,
+        "x": 262,
+        "y": 73.85,
+        "largura": 39.6,
+        "altura": 7.5
+      },
+      {
+        "texto": "20/01/2027",
+        "pagina": 0,
+        "x": 262,
+        "y": 84.7,
+        "largura": 75.06,
+        "altura": 15
+      },
+      {
+        "texto": "Total a pagar",
+        "pagina": 0,
+        "x": 262,
+        "y": 119.85,
+        "largura": 44.19,
+        "altura": 7.5
+      },
+      {
+        "texto": "R$ 312,40",
+        "pagina": 0,
+        "x": 262,
+        "y": 130.32,
+        "largura": 110.736,
+        "altura": 24
+      },
+      {
+        "texto": "Pague com Pix",
+        "pagina": 0,
+        "x": 480,
+        "y": 23.03,
+        "largura": 60.469,
+        "altura": 8.5
+      },
+      {
+        "texto": "Banco Andorinha",
+        "pagina": 0,
+        "x": 24,
+        "y": 223.34,
+        "largura": 108.342,
+        "altura": 13
+      },
+      {
+        "texto": "957-1",
+        "pagina": 0,
+        "x": 150,
+        "y": 222.7,
+        "largura": 38.355,
+        "altura": 15
+      },
+      {
+        "texto": "95790.04277 00190.000810 55123.400172 2 16970000031240",
+        "pagina": 0,
+        "x": 204,
+        "y": 223.996,
+        "largura": 342.5516,
+        "altura": 12.2
+      },
+      {
+        "texto": "Beneficiário",
+        "pagina": 0,
+        "x": 28,
+        "y": 243.67,
+        "largura": 33.956,
+        "altura": 6.5
+      },
+      {
+        "texto": "Luz do Vale Energia S.A.",
+        "pagina": 0,
+        "x": 28,
+        "y": 252.8,
+        "largura": 111.73,
+        "altura": 10
+      },
+      {
+        "texto": "Vencimento",
+        "pagina": 0,
+        "x": 424,
+        "y": 243.67,
+        "largura": 34.32,
+        "altura": 6.5
+      },
+      {
+        "texto": "20/01/2027",
+        "pagina": 0,
+        "x": 424,
+        "y": 252.8,
+        "largura": 50.04,
+        "altura": 10
+      },
+      {
+        "texto": "Pagador",
+        "pagina": 0,
+        "x": 28,
+        "y": 269.67,
+        "largura": 24.57,
+        "altura": 6.5
+      },
+      {
+        "texto": "Helena Prado",
+        "pagina": 0,
+        "x": 28,
+        "y": 278.8,
+        "largura": 61.14,
+        "altura": 10
+      },
+      {
+        "texto": "(=) Valor do documento",
+        "pagina": 0,
+        "x": 424,
+        "y": 269.67,
+        "largura": 68.1005,
+        "altura": 6.5
+      },
+      {
+        "texto": "R$ 312,40",
+        "pagina": 0,
+        "x": 424,
+        "y": 278.8,
+        "largura": 46.14,
+        "altura": 10
+      },
+      {
+        "texto": "Nosso número",
+        "pagina": 0,
+        "x": 28,
+        "y": 295.67,
+        "largura": 42.263,
+        "altura": 6.5
+      },
+      {
+        "texto": "4270019-0",
+        "pagina": 0,
+        "x": 28,
+        "y": 304.8,
+        "largura": 47.81,
+        "altura": 10
+      },
+      {
+        "texto": "Data do documento",
+        "pagina": 0,
+        "x": 160,
+        "y": 295.67,
+        "largura": 56.7255,
+        "altura": 6.5
+      },
+      {
+        "texto": "04/01/2027",
+        "pagina": 0,
+        "x": 160,
+        "y": 304.8,
+        "largura": 50.04,
+        "altura": 10
+      },
+      {
+        "texto": "Espécie",
+        "pagina": 0,
+        "x": 292,
+        "y": 295.67,
+        "largura": 23.1205,
+        "altura": 6.5
+      },
+      {
+        "texto": "R$",
+        "pagina": 0,
+        "x": 292,
+        "y": 304.8,
+        "largura": 12.78,
+        "altura": 10
+      },
+      {
+        "texto": "(=) Valor cobrado",
+        "pagina": 0,
+        "x": 424,
+        "y": 295.67,
+        "largura": 50.3945,
+        "altura": 6.5
+      },
+      {
+        "texto": "Boleto inventado para demonstração.",
+        "pagina": 0,
+        "x": 436,
+        "y": 343.03,
+        "largura": 152.0905,
+        "altura": 8.5
+      },
+      {
+        "texto": "A empresa e os bancos não existem.",
+        "pagina": 0,
+        "x": 436,
+        "y": 356.03,
+        "largura": 139.842,
+        "altura": 8.5
+      }
+    ],
+    "codigos": [
+      {
+        "codigo": {
+          "origem": "pix",
+          "tipo": "pix",
+          "chave": "00020126580014br.gov.bcb.pix013600000000-0000-4000-8000-0000000000005204000053039865406312.405802BR5922LUZ DO VALE ENERGIA SA6008CAMPINAS62110507EXEMPLO63049DD6",
+          "pix": {
+            "chave": "00000000-0000-4000-8000-000000000000",
+            "tipoDaChave": "aleatoria"
+          },
+          "valor": 31240,
+          "nome": "LUZ DO VALE ENERGIA SA"
+        },
+        "lugar": {
+          "x": 0.75,
+          "y": 0.0964,
+          "largura": 0.2,
+          "altura": 0.3272
+        }
+      },
+      {
+        "codigo": {
+          "origem": "barras",
+          "tipo": "boleto",
+          "chave": "95792169700000312400042700190000815512340017",
+          "banco": "957",
+          "vencimento": "2027-01-20",
+          "valor": 31240
+        },
+        "lugar": {
+          "x": 0.0373,
+          "y": 0.8361,
+          "largura": 0.595,
+          "altura": 0.1224
+        }
+      }
+    ]
+  }
+}
