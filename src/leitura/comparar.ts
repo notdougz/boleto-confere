@@ -159,7 +159,8 @@ export function comparar({ codigos, papel, respostas = {}, tabela = bancos }: En
   const fixo = Boolean(pix?.pix?.chave);
   const quem = {
     id: 'quem',
-    nome: 'Quem recebe',
+    // O nome só vem no Pix. Com barras na mesma folha, o rótulo diz de qual dos dois ele é.
+    nome: pix?.nome && boletos.length > 0 ? 'Quem recebe no Pix' : 'Quem recebe',
     trechos: escrito?.trechos ?? [],
     ...(escrito && { papel: escrito.valor }),
   } as const;
