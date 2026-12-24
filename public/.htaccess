@@ -1,0 +1,35 @@
+# Só arquivos prontos: nada roda no servidor.
+Options -Indexes
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+
+<IfModule mod_headers.c>
+  # connect-src 'self' é a garantia: o navegador recusa mandar qualquer coisa para outro endereço.
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Robots-Tag "noindex"
+
+  # O nome dos arquivos em assets muda a cada versão, então o navegador e a CDN podem guardar por um ano.
+  <FilesMatch "\.(js|mjs|css|woff2?|wasm|bcmap|pfb|ttf|pdf|svg|png|jpg|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Só leitura: qualquer outro tipo de pedido é recusado.
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+  RewriteRule ^ - [F]
+</IfModule>
