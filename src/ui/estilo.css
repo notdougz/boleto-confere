@@ -203,9 +203,11 @@ h1 {
     border-color 0.15s;
 }
 
-.botao:hover {
-  background: var(--menta);
-  border-color: var(--menta);
+@media (hover: hover) {
+  .botao:hover {
+    background: var(--menta);
+    border-color: var(--menta);
+  }
 }
 
 .botao.de-fio {
@@ -213,9 +215,11 @@ h1 {
   color: inherit;
 }
 
-.botao.de-fio:hover {
-  background: var(--mesa-funda);
-  border-color: var(--papel);
+@media (hover: hover) {
+  .botao.de-fio:hover {
+    background: var(--mesa-funda);
+    border-color: var(--papel);
+  }
 }
 
 .abrindo .botoes {
@@ -483,9 +487,11 @@ h1 {
   font-weight: 650;
 }
 
-.respostas button:hover {
-  background: var(--tinta);
-  color: var(--papel);
+@media (hover: hover) {
+  .respostas button:hover {
+    background: var(--tinta);
+    color: var(--papel);
+  }
 }
 
 .respostas :focus-visible {
