@@ -1,0 +1,35 @@
+{
+  "name": "boleto-confere",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Compara o que o boleto diz com o que o código paga. Roda inteiro no navegador.",
+  "scripts": {
+    "predev": "node scripts/copiar-pdfjs.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copiar-pdfjs.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "exemplo": "node scripts/gerar-exemplo.mjs",
+    "bancos": "node scripts/gerar-bancos.mjs",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "pdfjs-dist": "^6.5.438",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "bwip-js": "^4.11.4",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
